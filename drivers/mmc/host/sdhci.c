@@ -2129,8 +2129,6 @@ static void sdhci_do_set_ios(struct sdhci_host *host, struct mmc_ios *ios)
 		}
 	} else
 		sdhci_writeb(host, ctrl, SDHCI_HOST_CONTROL);
-	} else
-		sdhci_writeb(host, ctrl, SDHCI_HOST_CONTROL);
 
 out:
 	spin_unlock_irqrestore(&host->lock, flags);
