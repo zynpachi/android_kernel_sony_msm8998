@@ -486,12 +486,9 @@ static irqreturn_t fpc1145_irq_handler(int irq, void *handle)
 {
 	struct fpc1145_data *fpc1145 = handle;
 
-	if (atomic_read(&fpc1145->wakeup_enabled)) {
-		pm_stay_awake(fpc1145->dev);
-		dev_info(fpc1145->dev, "%s: wakeup mode\n", __func__);
-	} else {
-		dev_dbg(fpc1145->dev, "%s\n", __func__);
-	}
+	/* keep the CPU up long enough for the HAL to read the event */
+	pm_wakeup_event(fpc1145->dev, 1000);
+	dev_dbg(fpc1145->dev, "%s\n", __func__);
 	sysfs_notify(&fpc1145->dev->kobj, NULL, dev_attr_irq.attr.name);
 
 	return IRQ_HANDLED;
@@ -628,6 +625,11 @@ static int fpc1145_probe(struct platform_device *pdev)
 		(void)device_prepare(fpc1145, true);
 	}
 	device_init_wakeup(fpc1145->dev, true);
+	/* arm wake-up here, the HAL on this ROM never writes pm_wakeup */
+	if (!enable_irq_wake(gpio_to_irq(fpc1145->irq_gpio)))
+		fpc1145->pm_wakeup = true;
+	else
+		dev_warn(dev, "could not arm wake irq\n");
 	dev_info(dev, "%s: ok\n", __func__);
 exit:
 	return rc;
