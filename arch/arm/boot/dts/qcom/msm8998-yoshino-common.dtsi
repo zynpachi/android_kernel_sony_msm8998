@@ -3551,38 +3551,17 @@
 };
 
 &red_led {
-	somc,pwm-channel = <4>;
 	linux,name = "red";
 	linux,default-trigger = "none";
-	somc,color_variation_max_num = <4>;
-	somc,max_current = <
-		18 511 511
-		19 511 511
-		20 511 511
-		21 511 511>;
 };
 &green_led {
-	somc,pwm-channel = <3>;
 	linux,name = "green";
 	linux,default-trigger = "none";
-	somc,color_variation_max_num = <4>;
-	somc,max_current = <
-		18 511 511
-		19 511 511
-		20 511 511
-		21 511 511>;
 };
 
 &blue_led {
-	somc,pwm-channel = <2>;
 	linux,name = "blue";
 	linux,default-trigger = "none";
-	somc,color_variation_max_num = <4>;
-	somc,max_current = <
-		18 511 511
-		19 511 511
-		20 511 511
-		21 511 511>;
 };
 
 &pmi8998_wled {
@@ -3706,4 +3685,26 @@
 		qcom,cdc-micbias4-mv = <1800>;
 		qcom,cdc-dmic-sample-rate = <2400000>;
 	};
+};
+
+&red_led {
+	qcom,start-idx = <0>;
+	qcom,idx-len = <10>;
+	qcom,duty-pcts = [00 19 32 4b 64 64 4b 32 19 00];
+	qcom,use-blink;
+	qcom,lut-flags = <0x1b>;  /* loop, ramp up, pause hi, pause lo */
+};
+&green_led {
+	qcom,start-idx = <10>;
+	qcom,idx-len = <10>;
+	qcom,duty-pcts = [00 19 32 4b 64 64 4b 32 19 00];
+	qcom,use-blink;
+	qcom,lut-flags = <0x1b>;  /* loop, ramp up, pause hi, pause lo */
+};
+&blue_led {
+	qcom,start-idx = <20>;
+	qcom,idx-len = <10>;
+	qcom,duty-pcts = [00 19 32 4b 64 64 4b 32 19 00];
+	qcom,use-blink;
+	qcom,lut-flags = <0x1b>;  /* loop, ramp up, pause hi, pause lo */
 };
